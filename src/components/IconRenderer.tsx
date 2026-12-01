@@ -12,7 +12,9 @@ import {
   SiPhp,
   SiMysql,
   SiGithub,
-  SiVitest,
+  SiTypescript,
+  SiPostgresql,
+  SiGit,
 } from "react-icons/si";
 import { Code2 } from "lucide-react";
 
@@ -35,7 +37,9 @@ export function IconRenderer({ name, className, size = 24 }: IconRendererProps) 
     SiPhp,
     SiMysql,
     SiGithub,
-    SiVitest,
+    SiTypescript,
+    SiPostgresql,
+    SiGit,
   };
 
   const IconComponent = iconMap[name] || Code2;

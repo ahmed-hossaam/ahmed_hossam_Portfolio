@@ -39,7 +39,7 @@ export function Footer() {
         
         <div className="border-t border-border/50 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-muted-foreground">
           <p>© {currentYear} {personal.name}. All rights reserved.</p>
-          <p>Designed with intentionality. Built with precision.</p>
+          <p>Designed and built by Ahmed Hossam.</p>
         </div>
       </div>
     </footer>

@@ -17,34 +17,13 @@ export function About() {
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
         >
-          {/* Abstract geometric composition instead of a photo */}
-          <div className="aspect-[4/5] max-w-md mx-auto relative group z-10 flex flex-col h-full p-8 justify-between">
-            <div className="absolute inset-0 bg-secondary/50 rounded-2xl border border-border/50 transform -rotate-3 transition-transform duration-500 group-hover:rotate-0" />
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-accent/10 backdrop-blur-sm rounded-2xl border border-border/50 transform rotate-3 transition-transform duration-500 group-hover:rotate-0 z-10 flex flex-col p-8 justify-between">
-              <div className="flex-1 relative overflow-hidden rounded-xl">
-                
-  <img 
-    src={personal.AboutImage} 
-    alt={personal.name}
-    className="absolute inset-0 w-full h-full object-cover object-top mix-blend-luminosity opacity-90 hover:opacity-100 hover:mix-blend-normal transition-all duration-500"
-  />
-</div>
-              <div className="space-y-4">
-                <div className="h-2 w-full bg-border/50 rounded-full overflow-hidden">
-                  <div className="h-full bg-primary w-[85%]" />
-                </div>
-                <div className="h-2 w-full bg-border/50 rounded-full overflow-hidden">
-                  <div className="h-full bg-accent w-[92%]" />
-                </div>
-                <div className="h-2 w-3/4 bg-border/50 rounded-full overflow-hidden">
-                  <div className="h-full bg-muted-foreground w-[75%]" />
-                </div>
-              </div>
+          <div className="relative mx-auto aspect-[4/5] max-w-md overflow-hidden rounded-2xl border border-border/70 bg-secondary shadow-xl">
+            <img src={personal.AboutImage} alt={`${personal.name}, full-stack web developer`} className="absolute inset-0 h-full w-full object-cover object-top" />
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-6 pb-6 pt-20 text-white sm:px-8 sm:pb-8">
+              <p className="font-mono text-xs uppercase tracking-[.15em] text-white/70">Tanta, Egypt</p>
+              <p className="mt-2 text-2xl font-semibold tracking-tight">Ahmed Hossam</p>
+              <p className="text-sm text-white/80">Full-stack web developer</p>
             </div>
-            
-            {/* Decorative dots */}
-            <div className="absolute -top-4 -right-4 w-24 h-24 bg-[radial-gradient(circle,hsl(var(--primary)/0.3)_2px,transparent_2px)] bg-[size:8px_8px] z-20" />
-            <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-[radial-gradient(circle,hsl(var(--accent)/0.3)_2px,transparent_2px)] bg-[size:8px_8px]" />
           </div>
         </motion.div>
 
@@ -61,7 +40,7 @@ export function About() {
           </div>
           
           <h2 className="text-3xl md:text-5xl font-bold mb-6 tracking-tight">
-            <span className="text-gradient">From idea to deployed product — that's where I live</span>.
+            <span className="text-gradient-primary">I care about the details that make products feel complete</span>.
           </h2>
           
           <div className="space-y-4 text-muted-foreground text-lg mb-8 leading-relaxed">

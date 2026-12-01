@@ -2,7 +2,7 @@ import { Section } from "@/components/ui/section";
 import { portfolioConfig } from "@/config/portfolioConfig";
 import { motion } from "framer-motion";
 import { fadeIn, staggerContainer } from "@/animations/variants";
-import { Award } from "lucide-react";
+import { BookOpen } from "lucide-react";
 
 export function LearningJourney() {
   const { learningJourney } = portfolioConfig;
@@ -19,15 +19,15 @@ export function LearningJourney() {
           <div className="sticky top-32">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary text-secondary-foreground text-sm font-medium mb-6">
               <span className="w-2 h-2 rounded-full bg-accent" />
-              Continuous Growth
+              Coursework
             </div>
             
             <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-6">
-              Learning <span className="text-gradient">Journey</span>.
+              Selected <span className="text-gradient">coursework</span>.
             </h2>
             
             <p className="text-muted-foreground text-lg leading-relaxed">
-              Technology evolves rapidly. My approach to learning is systematic and relentless, focusing on deep foundational knowledge combined with modern framework mastery.
+              Courses completed alongside my formal studies and project work.
             </p>
           </div>
         </motion.div>
@@ -47,7 +47,7 @@ export function LearningJourney() {
             >
               <div className="flex items-start gap-4">
                 <div className="mt-1 p-2 rounded-lg bg-background border border-border/50 text-accent group-hover:text-primary transition-colors">
-                  <Award size={20} />
+                  <BookOpen size={20} />
                 </div>
                 <div>
                   <h3 className="text-lg font-bold mb-1">{cert.title}</h3>
@@ -55,9 +55,6 @@ export function LearningJourney() {
                 </div>
               </div>
               
-              <div className="text-xs font-mono text-muted-foreground uppercase tracking-wider px-3 py-1 bg-background rounded-full border border-border/50 w-fit">
-                {cert.date}
-              </div>
             </motion.div>
           ))}
         </motion.div>

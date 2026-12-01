@@ -19,7 +19,7 @@ export const Section = forwardRef<HTMLElement, SectionProps>(
         whileInView="visible"
         viewport={{ once: true, margin: "-100px" }}
         variants={fadeIn}
-        className={cn("py-24 md:py-32 relative", className)}
+        className={cn("relative py-16 sm:py-20 lg:py-28", className)}
         {...props}
       >
         <div className="container mx-auto px-4 md:px-6 relative z-10">

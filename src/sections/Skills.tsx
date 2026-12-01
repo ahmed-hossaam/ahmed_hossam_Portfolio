@@ -17,7 +17,7 @@ export function Skills() {
           className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary text-secondary-foreground text-sm font-medium mb-6"
         >
           <span className="w-2 h-2 rounded-full bg-primary" />
-          Technical Arsenal
+          Technologies
         </motion.div>
         
         <motion.h2 
@@ -27,7 +27,7 @@ export function Skills() {
           transition={{ delay: 0.1 }}
           className="text-3xl md:text-5xl font-bold tracking-tight"
         >
-          Tools of the <span className="text-gradient">Trade</span>.
+          A stack built for <span className="text-gradient-primary">the whole product.</span>
         </motion.h2>
       </div>
 
@@ -64,7 +64,6 @@ export function Skills() {
                   
                   <div className="flex flex-col z-10">
                     <span className="font-semibold">{item.name}</span>
-                    <span className="text-xs text-muted-foreground">Production Ready</span>
                   </div>
                 </motion.div>
               ))}

@@ -26,10 +26,8 @@ export function Navbar() {
     setIsMobileMenuOpen(false);
     const element = document.getElementById(id);
     if (element) {
-      window.scrollTo({
-        top: element.offsetTop - 80,
-        behavior: "smooth"
-      });
+      const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+      element.scrollIntoView({ behavior, block: "start" });
     }
   };
 
@@ -46,18 +44,22 @@ export function Navbar() {
       )}
     >
       <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
-        <div 
-          className="font-mono font-bold text-xl tracking-tighter cursor-pointer text-gradient"
+        <button
+          type="button"
+          aria-label="Ahmed Hossam home"
+          className="min-h-11 rounded-md text-left font-mono text-xl font-bold tracking-tighter text-gradient"
           onClick={() => scrollToSection("hero")}
         >
           &lt;AHMED /&gt;
-        </div>
+        </button>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-1 bg-secondary/50 backdrop-blur-sm px-2 py-1.5 rounded-full border border-border/30">
+        <nav aria-label="Main navigation" className="hidden items-center gap-1 rounded-full border border-border/60 bg-card/80 px-2 py-1.5 backdrop-blur-sm md:flex">
           {portfolioConfig.sections.map((section) => (
             <button
               key={section.id}
+              type="button"
+              aria-current={activeSection === section.id ? "location" : undefined}
               onClick={() => scrollToSection(section.id)}
               className={cn(
                 "px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 relative",
@@ -81,8 +83,8 @@ export function Navbar() {
         <div className="flex items-center gap-4">
           <button
             onClick={toggleTheme}
-            className="p-2 rounded-full bg-secondary/80 text-foreground hover:bg-secondary transition-colors border border-border/50"
-            aria-label="Toggle theme"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-border/70 bg-card text-foreground transition-colors hover:bg-secondary"
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
@@ -99,8 +101,12 @@ export function Navbar() {
 
           {/* Mobile Menu Toggle */}
           <button
-            className="md:hidden p-2 text-foreground"
+            type="button"
+            className="flex h-11 w-11 items-center justify-center rounded-lg text-foreground hover:bg-secondary md:hidden"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-navigation"
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -110,7 +116,9 @@ export function Navbar() {
       {/* Mobile Menu */}
       <AnimatePresence>
         {isMobileMenuOpen && (
-          <motion.div
+          <motion.nav
+            id="mobile-navigation"
+            aria-label="Mobile navigation"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
@@ -120,6 +128,8 @@ export function Navbar() {
               {portfolioConfig.sections.map((section) => (
                 <button
                   key={section.id}
+                  type="button"
+                  aria-current={activeSection === section.id ? "location" : undefined}
                   onClick={() => scrollToSection(section.id)}
                   className={cn(
                     "text-left px-4 py-3 rounded-md text-base font-medium transition-colors",
@@ -132,7 +142,7 @@ export function Navbar() {
                 </button>
               ))}
             </div>
-          </motion.div>
+          </motion.nav>
         )}
       </AnimatePresence>
     </motion.header>

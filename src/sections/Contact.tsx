@@ -7,13 +7,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Mail, Phone, Github, Linkedin, Send, Loader2 } from "lucide-react";
+import { Mail, Phone, Github, Linkedin, Send } from "lucide-react";
 import { toast } from "sonner";
-import { sendEmail } from "@/services/emailjs";
 
 export function Contact() {
   const { social } = portfolioConfig;
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -26,34 +24,17 @@ export function Contact() {
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    
-    try {
-      const success = await sendEmail(formData);
-      if (success) {
-        toast.success("Message sent successfully!", {
-          description: "Thank you for reaching out. I'll get back to you soon.",
-        });
-        setFormData({ name: "", email: "", subject: "", message: "" });
-      } else {
-        toast.error("Failed to send message.", {
-          description: "Please try again later or contact me directly via email.",
-        });
-      }
-    } catch (error) {
-      toast.error("An error occurred.", {
-        description: "Please try again later.",
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
+    const body = `${formData.message}\n\nFrom: ${formData.name}\nReply to: ${formData.email}`;
+    const params = new URLSearchParams({ subject: formData.subject, body });
+    window.location.href = `mailto:${social.email}?${params.toString()}`;
+    toast.info("Review and send the message in your email app.");
   };
 
   const contactMethods = [
     { icon: Mail, label: "Email", value: social.email, href: `mailto:${social.email}` },
-    { icon: Phone, label: "Phone", value: social.phone, href: `tel:${social.phone}` },
+    { icon: Phone, label: "Phone", value: "+20 155 735 9110", href: `tel:${social.phone}` },
     { icon: Github, label: "GitHub", value: "ahmed-hossaam", href: social.github },
     { icon: Linkedin, label: "LinkedIn", value: "Ahmed Hossam", href: social.linkedin },
   ];
@@ -125,7 +106,7 @@ export function Contact() {
           viewport={{ once: true }}
           className="w-full lg:w-2/3"
         >
-          <div className="glass-panel p-8 md:p-10 rounded-2xl border border-border/50 shadow-xl">
+          <div className="glass-panel rounded-2xl border border-border/70 p-5 shadow-xl sm:p-8 md:p-10">
             <form onSubmit={handleSubmit} className="flex flex-col gap-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
@@ -133,7 +114,7 @@ export function Contact() {
                   <Input 
                     id="name" 
                     name="name" 
-                    placeholder="John Doe" 
+                    placeholder="Your name" 
                     required 
                     value={formData.name}
                     onChange={handleChange}
@@ -146,7 +127,7 @@ export function Contact() {
                     id="email" 
                     name="email" 
                     type="email" 
-                    placeholder="john@example.com" 
+                    placeholder="you@example.com" 
                     required 
                     value={formData.email}
                     onChange={handleChange}
@@ -185,19 +166,9 @@ export function Contact() {
               <Button 
                 type="submit" 
                 size="lg" 
-                disabled={isSubmitting}
                 className="w-full sm:w-auto mt-2 h-12 px-8 font-semibold"
               >
-                {isSubmitting ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Sending...
-                  </>
-                ) : (
-                  <>
-                    Send Message <Send className="ml-2 h-4 w-4" />
-                  </>
-                )}
+                Prepare Email <Send className="ml-2 h-4 w-4" />
               </Button>
             </form>
           </div>

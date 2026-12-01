@@ -1,4 +1,4 @@
-import { Variants } from "framer-motion";
+import { TargetAndTransition, Variants } from "framer-motion";
 
 export const fadeIn: Variants = {
   hidden: { opacity: 0, y: 20 },
@@ -47,7 +47,7 @@ export const scaleUp: Variants = {
   }
 };
 
-export const floatAnimation = {
+export const floatAnimation: TargetAndTransition = {
   y: ["-10px", "10px"],
   transition: {
     y: {

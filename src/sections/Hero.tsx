@@ -1,11 +1,12 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { portfolioConfig } from "@/config/portfolioConfig";
 import { fadeIn, staggerContainer, floatAnimation } from "@/animations/variants";
 import { Button } from "@/components/ui/button";
-import { Download, ArrowRight, Github, Linkedin, Mail } from "lucide-react";
+import { Download, ArrowRight, Eye, Github, Linkedin, Mail } from "lucide-react";
 
 export function Hero() {
   const { personal, social } = portfolioConfig;
+  const shouldReduceMotion = useReducedMotion();
 
   const scrollToContact = () => {
     const el = document.getElementById("contact");
@@ -34,31 +35,33 @@ export function Hero() {
             initial="hidden"
             animate="visible"
           >
-            <motion.div variants={fadeIn} className="mb-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-primary/30 bg-primary/5 text-primary text-sm font-medium">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
-              </span>
-              Available for Internship
+            <motion.div variants={fadeIn} className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-border/70 bg-card/70 px-3.5 py-2 text-sm font-medium text-muted-foreground shadow-sm">
+              <span className="h-2 w-2 rounded-full bg-primary" />
+              Open to remote full-stack internships
             </motion.div>
             
-            <motion.h1 variants={fadeIn} className="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tighter leading-[1.1] mb-6">
-              <span className="block text-muted-foreground/50 text-2xl md:text-3xl lg:text-4xl mb-2 font-mono tracking-normal">Hello, I'm</span>
-              {personal.name}
-              <span className="block text-gradient mt-2">{personal.title}</span>
+            <motion.h1 variants={fadeIn} className="mb-6 max-w-[13ch] text-[clamp(2.5rem,7vw,5.8rem)] font-semibold leading-[.98] tracking-[-.065em]">
+              <span className="mb-4 block font-mono text-sm font-medium tracking-[.12em] text-primary sm:text-base">FULL-STACK DEVELOPER <span className="text-muted-foreground">/ EGYPT</span></span>
+              <span className="block">{personal.name}</span>
+              <span className="mt-3 block text-gradient-primary">{personal.title}</span>
             </motion.h1>
             
-            <motion.p variants={fadeIn} className="text-xl md:text-2xl text-muted-foreground max-w-2xl mb-8 leading-relaxed">
+            <motion.p variants={fadeIn} className="mb-8 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
               {personal.headline}
             </motion.p>
             
-            <motion.div variants={fadeIn} className="flex flex-wrap gap-4 mb-10 cursor-pointer">
-              <Button size="lg" className="h-12 px-8 font-semibold group rounded-none rounded-tr-xl rounded-bl-xl hover:rounded-xl transition-all duration-300 cursor-pointer" onClick={scrollToContact}>
-                Hire Me <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform " />
+            <motion.div variants={fadeIn} className="mb-9 flex w-full flex-col gap-3 min-[390px]:w-auto min-[390px]:flex-row sm:gap-4">
+              <Button size="lg" className="h-12 w-full rounded-lg px-6 font-semibold sm:w-auto" onClick={scrollToContact}>
+                Get in touch <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
-              <Button size="lg" variant="outline" className="h-12 px-8 font-semibold bg-background/50 backdrop-blur-md rounded-none rounded-tl-xl rounded-br-xl hover:rounded-xl transition-all duration-300 cursor-pointer">
-                <Download className="mr-2 h-4 w-4 cursor-pointer" /> Download CV
-              </Button>
+              <div className="flex w-full gap-2 min-[390px]:w-auto">
+                <Button asChild size="lg" variant="outline" className="h-12 flex-1 rounded-lg px-4 font-semibold sm:flex-none">
+                  <a href="/Ahmed_Hossam_Full_Stack_Developer_CV.pdf" target="_blank" rel="noopener noreferrer"><Eye className="mr-2 h-4 w-4" /> View CV</a>
+                </Button>
+                <Button asChild size="lg" variant="outline" className="h-12 flex-1 rounded-lg px-4 font-semibold sm:flex-none">
+                  <a href="/Ahmed_Hossam_Full_Stack_Developer_CV.pdf" download="Ahmed_Hossam_Full_Stack_Developer_CV.pdf"><Download className="mr-2 h-4 w-4" /> Download</a>
+                </Button>
+              </div>
             </motion.div>
             
             <motion.div variants={fadeIn} className="flex items-center gap-6 text-muted-foreground">
@@ -83,13 +86,13 @@ export function Hero() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
-            <motion.div animate={floatAnimation} className="relative w-72 h-72 md:w-96 md:h-96">
+            <motion.div animate={shouldReduceMotion ? undefined : floatAnimation} className="group relative h-64 w-64 sm:h-80 sm:w-80 lg:h-[27rem] lg:w-[27rem]">
               {/* Decorative elements behind image */}
               <div className="absolute inset-0 bg-gradient-to-tr from-primary to-accent opacity-20 blur-2xl rounded-full" />
-              <div className="absolute -inset-4 border border-border/40 rounded-full animate-spin-slow [animation-duration:15s]" />
-              <div className="absolute -inset-8 border border-border/20 rounded-full animate-spin-slow [animation-duration:20s] [animation-direction:reverse]" />
+              <div className="absolute -inset-3 rounded-[2rem] border border-border/60" />
+              <div className="absolute -inset-6 hidden rounded-[2.5rem] border border-border/35 sm:block" />
               
-              <div className="relative w-full h-full rounded-2xl overflow-hidden glass-panel border border-border/50 p-2 transform rotate-3 hover:rotate-0 transition-transform duration-500">
+              <div className="relative h-full w-full rotate-2 overflow-hidden rounded-[1.5rem] border border-border/60 bg-card p-2 shadow-2xl transition-transform duration-500 group-hover:rotate-0">
                 <div className="w-full h-full bg-secondary/50 rounded-xl overflow-hidden">
                   <img 
                     src={personal.profileImage} 
@@ -100,7 +103,7 @@ export function Hero() {
               
               {/* Floating skill tags */}
               <motion.div 
-                className="absolute -right-8 top-12 px-4 py-2 glass-panel rounded-lg font-mono text-sm font-semibold border-primary/20 text-primary shadow-[0_0_15px_rgba(var(--primary),0.2)]"
+                className="glass-panel absolute -right-2 top-8 rounded-lg border-primary/20 px-3 py-2 font-mono text-xs font-semibold text-primary shadow-md sm:-right-8 sm:top-12 sm:px-4 sm:text-sm"
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 1 }}
@@ -108,7 +111,7 @@ export function Hero() {
                 React.js
               </motion.div>
               <motion.div 
-                className="absolute -left-12 bottom-24 px-4 py-2 glass-panel rounded-lg font-mono text-sm font-semibold border-accent/20 text-accent shadow-[0_0_15px_rgba(var(--accent),0.2)]"
+                className="glass-panel absolute -left-2 bottom-20 rounded-lg border-accent/20 px-3 py-2 font-mono text-xs font-semibold text-accent shadow-md sm:-left-8 sm:bottom-24 sm:px-4 sm:text-sm"
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 1.2 }}
@@ -116,7 +119,7 @@ export function Hero() {
                 Laravel
               </motion.div>
               <motion.div 
-                className="absolute right-4 -bottom-6 px-4 py-2 glass-panel rounded-lg font-mono text-sm font-semibold border-border/50 shadow-lg"
+                className="glass-panel absolute bottom-0 right-2 rounded-lg border-border/50 px-3 py-2 font-mono text-xs font-semibold shadow-lg sm:-bottom-6 sm:right-4 sm:px-4 sm:text-sm"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 1.4 }}
@@ -139,8 +142,8 @@ export function Hero() {
         <span className="text-xs uppercase tracking-widest font-mono">Scroll</span>
         <motion.div 
           className="w-[1px] h-12 bg-gradient-to-b from-primary to-transparent"
-          animate={{ height: ["0%", "100%", "0%"], top: ["0%", "0%", "100%"] }}
-          transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
+          animate={shouldReduceMotion ? undefined : { height: ["0%", "100%", "0%"], top: ["0%", "0%", "100%"] }}
+          transition={shouldReduceMotion ? undefined : { duration: 1.5, repeat: Infinity, ease: "linear" }}
           style={{ transformOrigin: "top" }}
         />
       </motion.div>
